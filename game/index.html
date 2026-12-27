@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BID OR BURN — every win burns your core · BotArena</title>
+<style>
+  body { margin: 0; background: #17100a; color: #ffe9b8;
+         font-family: Georgia, 'Times New Roman', serif;
+         display: flex; flex-direction: column; align-items: center; }
+  header { width: min(1280px, 100vw); padding: 10px 14px 4px; box-sizing: border-box;
+           display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: 1px; }
+  header p { margin: 0; font-size: 14.5px; color: #e8d3a0; }
+  canvas { width: min(1280px, 100vw); height: auto; display: block;
+           box-shadow: 0 18px 50px rgba(0,0,0,0.6); }
+  nav { width: min(1280px, 100vw); padding: 10px 14px; box-sizing: border-box;
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: 700 15px Georgia, serif; color: #ffe9b8; cursor: pointer;
+           background: #3a2812; border: 1.5px solid #c79a45; border-radius: 9px;
+           padding: 8px 14px; }
+  button.on { background: #b83a1e; color: #fff8e6; }
+  button:hover { background: #5a3c16; }
+  #status { font-size: 15px; color: #f4e3ba; margin-left: 6px; }
+  footer { width: min(1280px, 100vw); padding: 0 14px 16px; box-sizing: border-box;
+           font-size: 13.5px; color: #c8ab72; line-height: 1.55; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BID OR BURN</h1>
+  <p>BotArena sealed-bid duel — lowest valid bid takes the crate, and every win
+     burns capacity out of your 24-unit core. You are CORE BURNER vs MARGIN-3.</p>
+</header>
+<canvas id="game" width="2560" height="1440"></canvas>
+<nav>
+  <button data-screen="1">1 · Arena</button>
+  <button data-screen="2">2 · Burn</button>
+  <button data-screen="3">3 · Replay</button>
+  <button data-screen="4">4 · League</button>
+  <button id="next">Next order (Space)</button>
+  <button id="export">Export replay JSON</button>
+  <span id="status"></span>
+</nav>
+<footer>
+  Rules, exactly as simulated: 30 orders per sequence (size 1–5, ceiling 8–28,
+  cost 3 per unit). A bid is valid when cost &lt; bid ≤ ceiling and remaining
+  capacity covers the size. Lowest valid bid wins; equal bids go to Seat A.
+  The winner burns capacity equal to the size and banks profit = bid − cost.
+  No valid bid: the order goes to nobody. The sequence is played twice with
+  seats swapped and capacity reset to 24 each playing. Keys: 1 BID LOW,
+  2 PASS, 3 BURN CORE, Space next, ←/→ scrub replay, M mute, R restart.
+  No network, no accounts, no real money — the whole duel runs offline.
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
